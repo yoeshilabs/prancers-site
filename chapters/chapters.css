@@ -1,0 +1,20 @@
+/* The chapter overview's look (chapters.js): the shared palette and type. A grid on a desktop, a swipe row on a phone. */
+.chapters { --pink: #ff5fa8; --gold: #ffd36e; --night: #120a1c; --night2: #1e1230; --ink: #fff7ef;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+.chapter { background: var(--night2); border: 1px solid rgba(255, 211, 110, .28); border-radius: 18px; padding: 16px; color: var(--ink);
+  font: 600 15px/1.4 Nunito, ui-rounded, sans-serif; display: flex; flex-direction: column; }
+.chapter.newest { border: 2px solid var(--gold); }
+.chapter .pic { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--night); }
+.chapter .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chapter .tag { position: absolute; left: 10px; top: 10px; background: var(--pink); color: var(--ink); font: 400 16px "League Gothic", sans-serif;
+  letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 13px; font-style: normal; }
+.chapter .num { margin: 14px 0 0; color: var(--gold); font: 400 18px "League Gothic", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.chapter h3 { margin: 2px 0 6px; font: 400 40px/1 "League Gothic", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.chapter .line { margin: 0 0 12px; color: rgba(255, 247, 239, .86); flex: 1; }
+.chapter .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 14px; }
+.chapter .chips li { background: rgba(255, 247, 239, .08); border-radius: 12px; padding: 3px 9px; font-weight: 700; font-size: 12px; }
+.chapter .go { display: block; text-align: center; background: var(--pink); color: var(--ink); border-radius: 20px; padding: 10px; font-weight: 800; text-decoration: none; }
+@media (max-width: 640px) {
+  .chapters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 0 16px 10px; margin: 0 -16px; }
+  .chapter { flex: 0 0 78%; scroll-snap-align: center; }
+}
